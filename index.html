@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osmo Pocket 4 — The World In My Pocket 🌍🎬</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#08080C;--card:#111118;--card-l:#1A1A24;--purple:#6C5CE7;--purple-l:#A29BFE;--amber:#F0A030;--white:#F0F0F5;--gray:#6B6B80;--slate:#44445A;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 40%,#15152A 0%,var(--bg) 70%);}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(240,160,48,0.04),transparent 40%),radial-gradient(circle at 70% 30%,rgba(108,92,231,0.05),transparent 40%);}
+
+  .hero-dji{position:relative;z-index:2;font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:4px;color:var(--gray);margin-bottom:1rem;animation:fadeIn .8s ease .3s both;}
+  .hero h1{position:relative;z-index:2;font-size:clamp(2rem,6vw,3.5rem);font-weight:900;line-height:1.08;margin-bottom:.4rem;animation:slideUp .8s ease .5s both;}
+  .hero h1 .world{background:linear-gradient(135deg,var(--amber),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{position:relative;z-index:2;font-size:.88rem;color:var(--gray);max-width:380px;line-height:1.6;margin:0 auto .5rem;animation:slideUp .8s ease .7s both;}
+  .hero-tagline{position:relative;z-index:2;font-style:italic;font-size:.82rem;color:var(--purple-l);margin-bottom:2rem;animation:slideUp .8s ease .8s both;}
+
+  /* SVG Osmo Pocket 4 */
+  .cam-container{position:relative;z-index:2;margin-bottom:2rem;animation:slideUp .8s ease .9s both;filter:drop-shadow(0 20px 40px rgba(108,92,231,0.15));}
+
+  .hero-dates{position:relative;z-index:2;display:flex;gap:1rem;animation:fadeIn .8s ease 1.1s both;}
+  .date-pill{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:.5rem .9rem;text-align:center;}
+  .date-pill .label{font-size:.55rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+  .date-pill .val{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--white);font-weight:700;margin-top:.1rem;}
+  .scroll-cue{position:relative;z-index:2;color:rgba(255,255,255,0.2);font-size:.68rem;letter-spacing:1px;margin-top:1.5rem;animation:fadeIn .8s ease 1.3s both,bounce 2s ease-in-out infinite 2.5s;}
+  .scroll-cue span{display:block;margin-top:.3rem;font-size:1.2rem;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  .section{position:relative;z-index:1;padding:4rem 1.5rem;}
+  .section-inner{max-width:700px;margin:0 auto;}
+
+  /* Answer section */
+  .answer-section{background:var(--card);}
+  .answer-card{background:var(--card-l);border-radius:20px;padding:2.5rem 2rem;border:1px solid rgba(108,92,231,0.1);position:relative;overflow:hidden;}
+  .answer-card::before{content:'🌍';position:absolute;top:-5px;right:10px;font-size:7rem;opacity:.03;}
+  .answer-label{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--purple-l);margin-bottom:.8rem;}
+  .answer-card h2{font-size:1.4rem;font-weight:800;margin-bottom:1rem;line-height:1.3;}
+  .answer-body{font-size:.88rem;line-height:1.8;color:var(--gray);}
+  .answer-body p{margin-bottom:1rem;}
+  .answer-body .hl{font-weight:700;color:var(--white);}
+  .answer-body .purple{color:var(--purple-l);font-weight:700;}
+
+  /* Worlds I'd capture */
+  .worlds-section{background:var(--bg);}
+  .worlds-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:.3rem;}
+  .worlds-sub{text-align:center;color:var(--gray);font-size:.82rem;margin-bottom:2rem;}
+  .worlds-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .world-card{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--card);transition:transform .3s ease;}
+  .world-card:hover{transform:scale(1.03);}
+  .world-card img{width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .3s ease;}
+  .world-card:hover img{opacity:.85;}
+  .world-card .overlay{position:absolute;bottom:0;left:0;right:0;padding:.8rem;background:linear-gradient(transparent,rgba(0,0,0,0.85));color:white;}
+  .world-card .overlay h3{font-size:.82rem;font-weight:700;margin-bottom:.1rem;}
+  .world-card .overlay p{font-size:.65rem;opacity:.7;}
+
+  /* Specs */
+  .specs-section{background:var(--card);}
+  .specs-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .specs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .spec{background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:1.2rem;text-align:center;transition:transform .3s ease,border-color .3s ease;}
+  .spec:hover{transform:translateY(-3px);border-color:var(--purple);}
+  .spec-val{font-family:'Space Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--purple-l);}
+  .spec-val.amber{color:var(--amber);}
+  .spec-label{font-size:.58rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:.2rem;}
+
+  /* Why I need this */
+  .why-section{background:var(--bg);}
+  .why-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .why-card{background:var(--card);border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:1.2rem;transition:transform .3s ease,border-color .3s ease;position:relative;overflow:hidden;}
+  .why-card:hover{transform:translateY(-4px);border-color:rgba(108,92,231,0.3);}
+  .why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--amber));transform:scaleX(0);transition:transform .4s ease;transform-origin:left;}
+  .why-card:hover::before{transform:scaleX(1);}
+  .why-emoji{font-size:1.4rem;margin-bottom:.5rem;display:block;}
+  .why-card h3{font-size:.8rem;font-weight:700;margin-bottom:.2rem;}
+  .why-card p{font-size:.7rem;color:var(--gray);line-height:1.5;}
+
+  /* Shot list */
+  .shots-section{background:var(--card);}
+  .shots-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .shot-list{display:flex;flex-direction:column;gap:.7rem;}
+  .shot{display:flex;align-items:center;gap:1rem;background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:.9rem 1.2rem;transition:transform .3s ease;}
+  .shot:hover{transform:translateX(4px);}
+  .shot-icon{font-size:1.2rem;min-width:28px;text-align:center;}
+  .shot h3{font-size:.82rem;font-weight:600;}
+  .shot p{font-size:.68rem;color:var(--gray);}
+  .shot-mode{margin-left:auto;font-size:.6rem;color:var(--purple-l);font-weight:700;letter-spacing:.5px;white-space:nowrap;background:rgba(108,92,231,0.1);padding:.2rem .5rem;border-radius:4px;}
+
+  .cta{background:linear-gradient(160deg,#0D0D18,#15152A 50%,rgba(108,92,231,0.1));text-align:center;padding:4rem 2rem;position:relative;}
+  .cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 80%,rgba(240,160,48,0.04),transparent 50%);}
+  .cta-emoji{position:relative;z-index:1;font-size:2.5rem;margin-bottom:1rem;}
+  .cta h2{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:800;position:relative;z-index:1;margin-bottom:.6rem;}
+  .cta p{color:var(--gray);position:relative;z-index:1;max-width:420px;margin:0 auto 1.5rem;line-height:1.7;font-size:.82rem;}
+  .cta-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .ctag{background:rgba(108,92,231,0.1);border:1px solid rgba(108,92,231,0.2);color:var(--purple-l);padding:.4rem 1rem;border-radius:6px;font-size:.7rem;font-weight:600;transition:all .3s ease;}
+  .ctag:hover{background:rgba(108,92,231,0.2);color:var(--white);}
+  .footer{background:var(--bg);border-top:1px solid rgba(255,255,255,0.03);text-align:center;padding:1.2rem;font-size:.58rem;color:rgba(107,107,128,0.3);}
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:500px){.section{padding:3rem 1.2rem;}.specs-grid{grid-template-columns:repeat(3,1fr);gap:.6rem;}.spec{padding:.9rem .5rem;}.spec-val{font-size:1rem;}.worlds-grid,.why-grid{grid-template-columns:1fr 1fr;gap:.7rem;}.hero-dates{gap:.6rem;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-dji">DJI OSMO</div>
+  <h1>The <span class="world">World</span><br>In My Pocket</h1>
+  <p class="hero-sub">Win an Osmo Pocket 4 — the camera that captures worlds, not just moments.</p>
+  <p class="hero-tagline">"What world would you capture?"</p>
+
+  <!-- SVG Osmo Pocket 4 -->
+  <div class="cam-container">
+    <svg width="80" height="240" viewBox="0 0 80 240" fill="none">
+      <!-- Camera head -->
+      <rect x="18" y="0" width="44" height="55" rx="10" fill="#1E1E2E"/>
+      <rect x="22" y="4" width="36" height="47" rx="7" fill="#252538"/>
+      <!-- Lens -->
+      <circle cx="40" cy="22" r="12" fill="#111" stroke="#333" stroke-width="1.5"/>
+      <circle cx="40" cy="22" r="8" fill="#0A0A14" stroke="#444" stroke-width=".8"/>
+      <circle cx="40" cy="22" r="4" fill="#1A1A2E"/>
+      <circle cx="37" cy="19" r="1.5" fill="rgba(255,255,255,0.15)"/>
+      <!-- Gimbal ring -->
+      <ellipse cx="40" cy="42" rx="8" ry="3" fill="none" stroke="#444" stroke-width="1"/>
+      <!-- Microphones (3 dots) -->
+      <circle cx="30" cy="50" r="1.5" fill="#444"/>
+      <circle cx="40" cy="50" r="1.5" fill="#444"/>
+      <circle cx="50" cy="50" r="1.5" fill="#444"/>
+
+      <!-- Gimbal neck -->
+      <rect x="35" y="55" width="10" height="12" rx="3" fill="#333"/>
+
+      <!-- Body -->
+      <rect x="10" y="67" width="60" height="165" rx="10" fill="#1A1A28"/>
+      <rect x="13" y="70" width="54" height="159" rx="8" fill="#222235"/>
+
+      <!-- Screen -->
+      <rect x="17" y="75" width="46" height="82" rx="5" fill="#0A0A14"/>
+      <!-- Screen content - viewfinder -->
+      <rect x="19" y="77" width="42" height="78" rx="4" fill="#111122"/>
+      <!-- Viewfinder grid lines -->
+      <line x1="33" y1="77" x2="33" y2="155" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+      <line x1="47" y1="77" x2="47" y2="155" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+      <line x1="19" y1="103" x2="61" y2="103" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+      <line x1="19" y1="129" x2="61" y2="129" stroke="rgba(255,255,255,0.05)" stroke-width=".5"/>
+      <!-- REC indicator -->
+      <circle cx="25" cy="83" r="2" fill="#E53935"/>
+      <text x="30" y="85" fill="#E53935" font-size="4" font-weight="bold" font-family="monospace">REC</text>
+      <!-- 4K badge -->
+      <text x="55" y="85" text-anchor="end" fill="var(--amber)" font-size="4" font-weight="bold" font-family="monospace">4K</text>
+      <!-- Landscape in viewfinder -->
+      <path d="M19 145 Q30 130 40 138 Q50 128 61 140 L61 155 L19 155 Z" fill="rgba(108,92,231,0.15)"/>
+      <circle cx="50" cy="95" r="4" fill="rgba(240,160,48,0.2)"/>
+
+      <!-- Buttons below screen -->
+      <circle cx="30" cy="168" r="4" fill="#2A2A3E" stroke="#3A3A50" stroke-width=".8"/>
+      <rect x="38" y="164" width="16" height="8" rx="4" fill="#2A2A3E" stroke="#3A3A50" stroke-width=".8"/>
+      <!-- Joystick/wheel -->
+      <circle cx="40" cy="190" r="10" fill="#1E1E30" stroke="#333" stroke-width="1"/>
+      <circle cx="40" cy="190" r="4" fill="#2A2A3E"/>
+
+      <!-- USB-C port -->
+      <rect x="34" y="228" width="12" height="3" rx="1" fill="#333"/>
+
+      <!-- DJI text -->
+      <text x="40" y="215" text-anchor="middle" fill="#555" font-size="5" font-weight="bold" font-family="sans-serif" letter-spacing="2">DJI</text>
+
+      <!-- Subtle glow -->
+      <circle cx="40" cy="22" r="15" fill="var(--purple)" opacity=".05"/>
+    </svg>
+  </div>
+
+  <div class="hero-dates">
+    <div class="date-pill"><div class="label">Giveaway</div><div class="val">Apr 17 – May 6</div></div>
+    <div class="date-pill"><div class="label">Winner</div><div class="val">May 9, 2026</div></div>
+  </div>
+  <div class="scroll-cue">See my entry<span>↓</span></div>
+</section>
+
+<!-- My Answer -->
+<section class="section answer-section">
+  <div class="section-inner">
+    <div class="answer-card reveal">
+      <div class="answer-label">What World Would I Capture?</div>
+      <h2>The hidden, everyday world of Chennai — where ancient temples meet neon-lit streets and chai stalls sit next to tech parks.</h2>
+      <div class="answer-body">
+        <p>Everyone films the Taj Mahal. Everyone films the Himalayas. But nobody's capturing the <span class="hl">cinematic beauty of everyday Chennai</span> — the world I live in and love.</p>
+        <p>I'd point the Osmo Pocket 4 at the <span class="purple">morning flower markets</span> where colors explode before sunrise. At the <span class="purple">Marina Beach shoreline</span> where fishermen pull in nets at dawn. At the <span class="purple">temple corridors of Mylapore</span> where centuries of history live in every carved pillar.</p>
+        <p>The gimbal stabilization would capture <span class="hl">silky smooth walks</span> through George Town's narrow streets. The 4K would do justice to the <span class="hl">golden hour light</span> hitting the Parthasarathy Temple. And the pocket-sized form factor means I could film <span class="hl">everywhere, anytime</span> — without looking like a tourist in my own city.</p>
+        <p>Some cameras capture moments. Osmo Pocket 4 would help me capture <span class="purple">my world</span>. 🌍</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Worlds I'd Capture -->
+<section class="section worlds-section">
+  <div class="section-inner">
+    <h2 class="reveal">The Worlds I'd Film</h2>
+    <p class="worlds-sub reveal">Chennai through a cinematic lens</p>
+    <div class="worlds-grid">
+      <div class="world-card reveal">
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=400&q=80" alt="Chennai temple">
+        <div class="overlay"><h3>🛕 Temple Corridors</h3><p>Ancient architecture, golden light</p></div>
+      </div>
+      <div class="world-card reveal">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" alt="Beach sunrise">
+        <div class="overlay"><h3>🌅 Marina at Dawn</h3><p>Fishermen, waves, first light</p></div>
+      </div>
+      <div class="world-card reveal">
+        <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e13?w=400&q=80" alt="Street market">
+        <div class="overlay"><h3>🌸 Flower Markets</h3><p>Colors that explode before sunrise</p></div>
+      </div>
+      <div class="world-card reveal">
+        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?w=400&q=80" alt="City streets night">
+        <div class="overlay"><h3>🌃 Neon Streets</h3><p>Where old Chennai meets new</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specs -->
+<section class="section specs-section">
+  <div class="section-inner">
+    <h2 class="reveal">Osmo Pocket 4 — The Specs</h2>
+    <div class="specs-grid reveal">
+      <div class="spec"><div class="spec-val">4K</div><div class="spec-label">Video</div></div>
+      <div class="spec"><div class="spec-val amber">3-Axis</div><div class="spec-label">Gimbal</div></div>
+      <div class="spec"><div class="spec-val">1/1.3"</div><div class="spec-label">Sensor</div></div>
+      <div class="spec"><div class="spec-val amber">10-bit</div><div class="spec-label">D-Log M</div></div>
+      <div class="spec"><div class="spec-val">2"</div><div class="spec-label">Touchscreen</div></div>
+      <div class="spec"><div class="spec-val amber">120fps</div><div class="spec-label">Slow Motion</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why I need this -->
+<section class="section why-section">
+  <div class="section-inner">
+    <h2 class="reveal">Why I Need an Osmo Pocket 4</h2>
+    <div class="why-grid">
+      <div class="why-card reveal"><span class="why-emoji">📱</span><h3>Phone Isn't Enough</h3><p>No gimbal, no manual controls, no cinematic color — phone video hits a ceiling fast.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">🤏</span><h3>Pocket-Sized Cinema</h3><p>Full gimbal camera that fits in my pocket. Film anywhere without gear anxiety.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">🎨</span><h3>10-bit Color</h3><p>D-Log M for color grading Chennai's golden hour the way it deserves.</p></div>
+      <div class="why-card reveal"><span class="why-emoji">🏃</span><h3>Walk & Film</h3><p>Gimbal stabilization for smooth street walks through Chennai's chaos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Shot List -->
+<section class="section shots-section">
+  <div class="section-inner">
+    <h2 class="reveal">My First 5 Shots with Osmo Pocket 4</h2>
+    <div class="shot-list">
+      <div class="shot reveal"><span class="shot-icon">🌅</span><div><h3>Marina Beach Sunrise Timelapse</h3><p>First light hitting the Bay of Bengal — 4K timelapse perfection</p></div><span class="shot-mode">TIMELAPSE</span></div>
+      <div class="shot reveal"><span class="shot-icon">🚶</span><div><h3>Mylapore Temple Walk</h3><p>Gimbal-smooth walk through carved corridors and lamp-lit halls</p></div><span class="shot-mode">WALK MODE</span></div>
+      <div class="shot reveal"><span class="shot-icon">🌸</span><div><h3>Flower Market Slow-Mo</h3><p>Petals falling in 120fps — the beauty in the mundane</p></div><span class="shot-mode">SLOW-MO</span></div>
+      <div class="shot reveal"><span class="shot-icon">☕</span><div><h3>Filter Coffee Pour</h3><p>The perfect overhead shot of decoction hitting frothy milk</p></div><span class="shot-mode">MACRO</span></div>
+      <div class="shot reveal"><span class="shot-icon">🌃</span><div><h3>Anna Nagar Night Drive</h3><p>Neon lights and city energy — handheld cinematic B-roll</p></div><span class="shot-mode">NIGHT MODE</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-emoji">🌍🎬</div>
+  <h2>Let Me Capture My World</h2>
+  <p>A filmmaker trapped in a software tester's body — give me an Osmo Pocket 4 and I'll show you a Chennai you've never seen. Pick me, @osmo_global!</p>
+  <div class="cta-tags">
+    <span class="ctag">@osmo_global</span>
+    <span class="ctag">#OsmoPocket4</span>
+    <span class="ctag">#TheWorldInMyPocket</span>
+    <span class="ctag">#DJI</span>
+    <span class="ctag">#Giveaway</span>
+  </div>
+</section>
+
+<footer class="footer">Made with 🎬 for the DJI Osmo Pocket 4 Giveaway — Winner May 9, 2026</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);o.unobserve(el.target);}});},{threshold:.12});
+r.forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
